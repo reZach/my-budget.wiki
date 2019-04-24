@@ -3,7 +3,7 @@ Please consult the following page for first time users of My Budget. Included ar
 # Encrypting your information
 The first time you load the app, you will have an opportunity to encrypt your budget information with a passphrase. This is an _optional_ step, and just adds an extra layer of security to your data. To set your passphrase, enter it in the "passphrase" box before clicking **go**. If you don't want a passphrase, simply click **go** without entering anything in the input box.
 
->img
+![Passphrase input box](https://github.com/reZach/my-budget/blob/master/images/passphrase%20input.png)
 
 _We have no way of recovering your passphrase, so write it down somewhere!_
 
