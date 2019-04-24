@@ -2,7 +2,7 @@ Welcome to the wiki for My Budget.
 
 # General
 - [FAQ](https://github.com/reZach/my-budget/wiki/FAQ)
-- [First time user guide](https://github.com/reZach/my-budget/wiki/First-time-user-guide)
+- [First time user guide (in-progress)](https://github.com/reZach/my-budget/wiki/First-time-user-guide)
 
 # Bank syncing
 - [Creating a new connector](https://github.com/reZach/my-budget/wiki/Creating-a-new-connector)
