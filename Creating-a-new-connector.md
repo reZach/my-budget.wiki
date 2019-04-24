@@ -7,10 +7,11 @@ Since My Budget is free, we can't afford to pay for a service like [Plaid](https
 Click the "fork" button in my repo to fork the repo to your account. Clone a local version of the repo by running these commands. Once you've ran these commands, move on to the next section.
 
 ```
-git clone https://github.com/reZach/my-budget.git
+git clone https://github.com/[yourgithubname]/my-budget.git
+git remote add upstream https://github.com/reZach/my-budget.git
+git checkout -b [branchname]
 cd my-budget
 npm i
-git checkout -b [branchnameforyourwork]
 npm run dev
 ```
 
@@ -134,3 +135,15 @@ At the end of my code, I save each transaction in the **actualTransactions** obj
 You'll want to test your connector thoroughly before you submit a pull request, so be sure you do these things.
 
 1. Start the application, using the `npm run dev` command as shown up above. Click the **sync** button in the app and type the name of the bank you are adding (it is the same value as the "name" property in the `validBanks` property). Enter in your user name and password and watch the flow of puppeteer; ensure it is finding transactions in the _shortest_ way possible. (There is no need to navigate between pages if you can simply navigate to a page directly). As long as you get to the import transactions modal, you are good to go.
+2. Make sure your puppeteer code isn't throwing exceptions, be sure to handle errors gracefully.
+
+## Make a pull request
+If everything passes on your side, run the following commands to merge the latest changes to your fork, the submit a pull request.
+
+```
+git fetch upstream
+git merge upstream/[branchname]
+git push -u origin [branchname]
+```
+
+Then, create a [pull request](https://www.digitalocean.com/community/tutorials/how-to-create-a-pull-request-on-github#create-pull-request) from your forked repo, and we will review your changes.
