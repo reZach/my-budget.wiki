@@ -4,12 +4,13 @@ This page is meant to guide developers creating a connector for My Budget. Conne
 Since My Budget is free, we can't afford to pay for a service like [Plaid](https://plaid.com/) to retrieve your transactions through an api. That's still okay - we are able to pull and retrieve transaction details manually through [puppeteer](https://github.com/GoogleChrome/puppeteer). However, the amount of work to add connectors to _every bank_ is too enormous for just me; this guide's goal is to walk you through how to write a connector for a bank you use. Once it's approved and merged into the application, others can use the connector you built (and maintain on a volunteer basis).
 
 # Getting started
-Clone a local version of the repo by running these commands. Once you've ran these commands, move on to the next section.
+Click the "fork" button in my repo to fork the repo to your account. Clone a local version of the repo by running these commands. Once you've ran these commands, move on to the next section.
 
 ```
 git clone https://github.com/reZach/my-budget.git
 cd my-budget
 npm i
+git checkout -b [branchnameforyourwork]
 npm run dev
 ```
 
@@ -127,4 +128,9 @@ I continue to write regex for the following fields of a transaction.
 - amount.
 - note (optional).
 
-At the end of my code, I save each transaction in the **actualTransactions** object that is returned.
+At the end of my code, I save each transaction in the **actualTransactions** object that is returned. A good example of how I do this is the Discover connector, found at `app/utils/banks/discover.js`.
+
+## Test
+You'll want to test your connector thoroughly before you submit a pull request, so be sure you do these things.
+
+1. Start the application, using the `npm run dev` command as shown up above. Click the **sync** button in the app and type the name of the bank you are adding (it is the same value as the "name" property in the `validBanks` property). Enter in your user name and password and watch the flow of puppeteer; ensure it is finding transactions in the _shortest_ way possible. (There is no need to navigate between pages if you can simply navigate to a page directly). As long as you get to the import transactions modal, you are good to go.
