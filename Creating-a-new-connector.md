@@ -1,7 +1,7 @@
 This page is meant to guide developers creating a connector for My Budget. Connectors are used by My Budget to connect into a particular bank or institution in order to pull transaction data.
 
 # The pitch
-Since My Budget is free, we can't afford to pay for a service like [Plaid](https://plaid.com/) to retrieve your transactions through an api. That's still okay - we are able to pull and retrieve transaction details manually through [puppeteer](https://github.com/GoogleChrome/puppeteer). However, the amount of work to add connectors to _every bank_ is too enormous for just me; this guide's goal is to walk you through how to write a connector for a bank you use. Once it's approved and merged into the application, others can use the connector you built (and maintain on a volunteer basis).
+Since My Budget is free, we can't afford to pay for a service like [Plaid](https://plaid.com/) to retrieve your transactions through an api. That's still okay - we are able to pull and retrieve transaction details manually through [puppeteer](https://github.com/GoogleChrome/puppeteer). However, the amount of work to add connectors to _every bank_ is too enormous for just me; this guide's goal is to walk you through how to write a connector for a bank you use. Once it's approved and merged into the application, others can use the connector you built (and maintain on a volunteer basis). You'll be added to the [maintainers page](https://github.com/reZach/my-budget/wiki/Connector-maintainers) as well.
 
 # Getting started
 Click the "fork" button in my repo to fork the repo to your account. Clone a local version of the repo by running these commands. Once you've ran these commands, move on to the next section.
