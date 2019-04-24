@@ -69,7 +69,7 @@ await page.waitForNavigation(); // necessary after navigating to a new page
 ## Write HTML parsing code
 Once we've used puppeteer to navigate to our transactions, we must use [css selectors](https://developer.mozilla.org/en-US/docs/Learn/CSS/Introduction_to_CSS/Selectors) to pull out the HTML that contains our transaction data. For Discover as of this writing, the HTML that contains transaction data looks like this. I am able to see this HTML by right-clicking my bank's website and clicking **Inspect**.
 
-_For banks that don't allow you to right-click, try capturing the entire page source by using Ctrl + U in Chrome - or other shortcuts in different browsers. For banks that don't work with capturing the page source (ie. if the page displaying the transactions is shown as a result of a form submission, try capturing the entire HTML using the method at the bottom of the page, and then adjusting the css selector accordingly in the following example)._
+![Finding transactions in the HTML](https://github.com/reZach/my-budget/blob/master/images/finding%20transaction%20html.png)
 
 ```
 <tbody>
@@ -98,6 +98,17 @@ _For banks that don't allow you to right-click, try capturing the entire page so
 </tbody>
 ```
 
+_For banks that don't allow you to right-click, try capturing the entire page source by using Ctrl + U in Chrome - or other shortcuts in different browsers. For banks that don't work with capturing the page source (ie. if the page displaying the transactions is shown as a result of a form submission, try capturing the entire HTML using the method at the bottom of the page, and then adjusting the css selector accordingly in the following example)._
+
+```
+var transactions = await page.evaluate(function(){
+    var raw = [];
+    console.log(document.querySelector("body"));
+    // commented
+    return raw;
+});
+```
+
 From the above HTML, I identified that I can see the date (04/17/17), transaction name (BLIZZARD ENT*ONL STORE 800-592-5499 CA), category (Merchandise) and amount ($49.99) for a given transaction. Each `<tr>` also has an id that begins with **transaction-**, so I'd like to use that in my css selector to be safer that I'll select _just_ the transaction HTML and nothing else.
 
 What ends up being my code after my puppeteer code is this. This code will query the page's HTML and pull out all `<tr>` nodes with ids that begin with **transaction-**.
@@ -117,7 +128,7 @@ var transactions = await page.evaluate(function(){
 ## Parse the values with RegExp
 Now that we have the HTML that holds our transaction data, we will be using [regular expressions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) to pull out the values we want. I like to use [regexr.com](https://regexr.com/) for testing regex. As an example, I can use the following regex to pull out the date value for my transaction. `(\d{2}\/\d{2}\/\d{2})<\/td>`.
 
->img
+![Using regex to parse out values](https://github.com/reZach/my-budget/blob/master/images/regexr%20matching.png)
 
 I continue to write regex for the following fields of a transaction.
 
