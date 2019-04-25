@@ -31,6 +31,7 @@ I'd like to add the following features in the future, if not likely more.
 - Multi-currency support.
 - Sortable transactions/categories.
 - Setting and reporting on financial goals.
+- OFX support.
 - Exporting data to .csv (or other formats)?
 - Importing data from certain formats.
 
