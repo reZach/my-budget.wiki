@@ -1,4 +1,4 @@
-Please consult the following page for first time users of My Budget. Included are walkthroughs and explanations of the software.
+Please consult the following page for first time users of My Budget. Included are walkthroughs and explanations of the software. If you are looking for the application itself, you can find a download link [on this page](https://rezach.github.io/my-budget/).
 
 # Step 1 - Choose a passphrase
 The first time you load the app, you will have an opportunity to encrypt your budget information with a passphrase. This is an _optional_ step, and just adds an extra layer of security to your data. To set your passphrase, enter it in the "passphrase" box before clicking **go**. If you don't want a passphrase, simply click **go** without entering anything in the input box.
