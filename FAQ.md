@@ -32,7 +32,7 @@ I'd like to add the following features in the future, if not likely more.
 - Sortable transactions/categories.
 - Setting and reporting on financial goals.
 - OFX support.
-- Exporting data to other formats)?
+- Exporting data (to other formats)?
 - Importing data from certain formats (CSV, others).
 
 # I found a bug
